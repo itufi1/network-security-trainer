@@ -101,7 +101,7 @@ const falses=q=>shuf(TF.filter(x=>x.tp===q.tp&&x.x!==q.x&&x.t!==q.t)).slice(0,2)
 const view=(q,v)=>q.make?q.make(v%2):v%2?(q.v?{q:q.v,o:q.vo}:{q:'Which statement is correct?',o:[q.t,q.x,...falses(q)]}):{q:q.q,o:q.o};
 /* ---------- ترجمة السؤال ووش المطلوب ---------- */
 const trOf=(q,v,shown)=>{const id=q.id,ref=id.replace(/^[a-z]+/,'');let t;
- if(id.startsWith('td')){t=TR['d'+ref];return t&&(shown===q.x?[t[2],'تحكمين على الجملة: صح أو خطأ. قارنيها بمعنى المصطلح اللي تعرفينه.']:[t[0]+': '+t[1],'تحكمين على التعريف: هل هذا معنى المصطلح ولا لا.'])}
+ if(id.startsWith('td')){t=TR['d'+ref];if(t&&q.xr&&shown===q.x)return[t[0]+': '+TR['d'+q.xr][1],'تحكمين على التعريف: هل هذا معنى المصطلح ولا معنى مصطلح ثاني.'];return t&&(shown===q.x?[t[2],'تحكمين على الجملة: صح أو خطأ. قارنيها بمعنى المصطلح اللي تعرفينه.']:[t[0]+': '+t[1],'تحكمين على التعريف: هل هذا معنى المصطلح ولا لا.'])}
  if(q.make){t=TR['d'+ref];return t&&(v%2?['أي تعريف يطابق "'+t[0]+'"؟','تختارين معنى هذا المصطلح.']:['أي مصطلح يطابق هذا التعريف؟ "'+t[1]+'"','تختارين اسم المصطلح اللي هذا معناه.'])}
  t=TR[id];if(!t&&!/^p/.test(id))return;
  if(id.startsWith('m'))return v%2?[t[2],t[3]]:[t[0],t[1]];
@@ -122,10 +122,10 @@ const boom=(n=40)=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)ret
 const tick=()=>{cx.clearRect(0,0,cf.width,cf.height);bits=bits.filter(p=>p.l-->0);for(const p of bits){p.x+=p.a;p.y+=p.b;p.b+=.45;cx.fillStyle=p.c;cx.globalAlpha=Math.min(1,p.l/25);cx.fillRect(p.x,p.y,p.r,p.r*.6)}cx.globalAlpha=1;if(bits.length)requestAnimationFrame(tick);else{run=0;cx.clearRect(0,0,cf.width,cf.height)}};
 /* ---------- المراحل ---------- */
 // الفونديشن بأقسام ملف المراجعة نفسها وبترتيبه، والبرو بالتشابترز والمواضيع
-const SG={f:[['m','اختياري','نفس أسئلة المراجعة'],['b','فراغات','اختاري من البوكس أو اكتبي'],['t','صح وخطأ','نفس أسئلة المراجعة'],['d','مقالي','تعاريف محاضرة 1 من المراجعة']],p:[['m','اختياري','تتعلمين المفهوم ثم تجاوبين'],['t','صح وخطأ','فلاش كارد تنقلب'],['e','مقالي','تعاريف وفراغات بتصحيح ملوّن']]};
-const DB={m:M,t:TF,e:E,d:E.filter(q=>!q.fill),b:E.filter(q=>q.fill)},key=st=>st==='d'||st==='b'?'e':st;
+const SG={f:[['m','اختياري','نفس أسئلة المراجعة'],['b','فراغات','اختاري من البوكس أو اكتبي'],['t','صح وخطأ','نفس أسئلة المراجعة'],['d','مقالي','تعاريف محاضرة 1 من المراجعة'],['z','تعاريف مشكّلة','باقي المحاضرات: اختياري وصح وخطأ']],p:[['m','اختياري','تتعلمين المفهوم ثم تجاوبين'],['t','صح وخطأ','فلاش كارد تنقلب'],['e','مقالي','تعاريف وفراغات بتصحيح ملوّن']]};
+const DB={m:M,t:TF,e:E,d:E.filter(q=>!q.fill),b:E.filter(q=>q.fill),z:M.filter(q=>q.make&&q.tp[0]!=='1')},key=st=>st==='d'||st==='b'?'e':st==='z'?'m':st;
 
-const pool=(mp,st)=>DB[st].filter(q=>(mp==='p'||(q.f&&!q.id.startsWith('td')&&!/^d[^1]/.test(q.id)))&&act(q));
+const pool=(mp,st)=>DB[st].filter(q=>(mp==='p'||st==='z'||(q.f&&!q.id.startsWith('td')&&!/^d[^1]/.test(q.id)))&&act(q));
 const groups=(mp,st)=>{const a=pool(mp,st);if(mp==='p')return T.map(t=>({id:t.id,ch:t.ch,t:t.t,tp:t,it:a.filter(q=>q.tp===t.id)})).filter(g=>g.it.length);
  const o=[];for(let i=0,e=st==='m'?9:10;i<a.length;i=e,e+=10){const n=o.length+1;o.push({id:st+n,n,t:'مرحلة '+n,it:a.slice(i,e)})}return o};
 const isDone=(mp,st,id)=>{st=key(st);return!!P[mp][st][id]||(mp==='p'&&P.skip&&!!P.f[st][id])};
@@ -139,7 +139,7 @@ function home(){
  const mp=P.map,st=P.st[mp],pro=mp==='p',ST=SG[mp],tot=ST.map(s=>cnt(mp,s[0])),A=tot.reduce((a,x)=>a+x[0],0),B=tot.reduce((a,x)=>a+x[1],0),pc=Math.floor(A/B*100),mapOpen=P.open||mp==='f'||fAll(),W=[...M,...TF].filter(q=>P.wrong[q.id]&&act(q)).length;
  const g=groups(mp,st),ok=unl(mp,st),lec=[...new Set(T.map(t=>t.ch))].map(c=>{const a=ST.flatMap(s=>pool(mp,s[0]).filter(q=>q.tp[0]==c).map(q=>isDone(mp,s[0],q.id)));return[c,a.length?Math.floor(a.filter(Boolean).length/a.length*100):-1]}).filter(x=>x[1]>=0);
  app.innerHTML=`<div class="hud"><span class="pill">${P.xp} نقطة</span><span class="pill">${rank()}</span><span class="pill">أطول سلسلة ${P.best}</span></div>
- <section class="hero ${pro?'pro':''}">${scene(pro)}<div><h1>${pro?'خريطة البرو':'الفونديشن'}</h1><p>${pro?'المنهج كامل: كل تفصيلة في السلايدات.':'من ملف المراجعة نفسه: '+B+' سؤال، والمقالي تعاريف محاضرة 1.'}</p><div class="bar"><i style="width:${pc}%"></i></div><b>${pc}% (${A} من ${B})</b></div></section>
+ <section class="hero ${pro?'pro':''}">${scene(pro)}<div><h1>${pro?'خريطة البرو':'الفونديشن'}</h1><p>${pro?'المنهج كامل: كل تفصيلة في السلايدات.':'من ملف المراجعة: '+B+' سؤال، ومعها قسم خامس لتعاريف باقي المحاضرات.'}</p><div class="bar"><i style="width:${pc}%"></i></div><b>${pc}% (${A} من ${B})</b></div></section>
  <div class="maps">${[['f','فونديشن','تحديد الدكتور'],['p','برو',fAll()||P.open?'مفتوحة':'تفتح بعد الفونديشن']].map(m=>`<button data-map="${m[0]}" aria-pressed="${mp===m[0]}"><span class="dis">${m[1]}</span><small>${m[2]}</small></button>`).join('')}</div>
  <div class="cols"><aside class="side"><div class="sts">${ST.map((s,i)=>{const[a,b]=tot[i],o=unl(mp,s[0]);return `<button data-st="${s[0]}" aria-pressed="${st===s[0]}" ${!pro&&!o?'disabled':''} class="${o?'':'lk'} ${a>=b?'fin':''}"><span class="n">${a>=b?'✓':i+1}</span><span><span class="dis">${s[1]}</span><small>${o?s[2]:'مقفلة لين تخلصين اللي قبلها'}، ${a}/${b}</small></span></button>`}).join('')}</div>
  ${W?`<div class="box"><h3>أغلاطي (${W})</h3><p style="margin:0 0 10px">أسئلة غلطتي فيها وما ثبّتيها للحين.</p><button class="gh" id="rev">راجعيها الحين</button></div>`:''}
@@ -199,21 +199,24 @@ function picker(){const mp=S&&S.mp||P.map,D=document.createElement('dialog');D.c
 document.addEventListener('click',e=>{if(e.target.closest('.pkb'))picker()});
 /* ---------- الجلسة ---------- */
 let S=null;
-function start(o){let it=o.g.it.filter(q=>o.rev||!isDone(o.mp,o.st,q.id));const again=!it.length;if(again)it=o.g.it;S={...o,again,q:(o.mp==='f'&&!o.rev||o.st==='e'?it:shuf(it)).map(x=>({x,v:o.rev?1:0})),n:it.length,bank:shuf(o.g.it.filter(q=>q.fill).flatMap(q=>q.fields.flatMap(f=>f.p.map(p=>({id:q.id,w:p[0]}))))),ok:0,combo:0,miss:0};next()}
+function start(o){let it=o.g.it.filter(q=>o.rev||!isDone(o.mp,o.st,q.id));const again=!it.length;if(again)it=o.g.it;S={...o,again,q:(o.mp==='f'&&!o.rev||o.st==='e'?it:shuf(it)).map((x,i,a)=>({x,v:o.rev?1:0,p:o.st==='z'?(a.P=a.P||shuf(a.map((_,k)=>k)))[i]:0})),n:it.length,bank:shuf(o.g.it.filter(q=>q.fill).flatMap(q=>q.fields.flatMap(f=>f.p.map(p=>({id:q.id,w:p[0]}))))),ok:0,combo:0,miss:0};next()}
 const head=()=>`<div class="top"><button class="x" aria-label="خروج">✕</button><button class="gh pkb">المراحل</button><div class="bar"><i style="width:${S.ok/S.n*100}%"></i></div><span class="cb">${S.combo>1?'×'+S.combo:''}</span></div>`;
 const kind=q=>S.st!=='x'?key(S.st):M.includes(q)?'m':'t';
-function next(){if(!S.q.length)return finish();const c=S.q[0];({m:mcq,t:tf,e:essay})[kind(c.x)](c);scrollTo(0,0);$('.x').onclick=home}
+function next(){if(!S.q.length)return finish();const c=S.q[0];S.st==='z'?mix(c):({m:mcq,t:tf,e:essay})[kind(c.x)](c);scrollTo(0,0);$('.x').onclick=home}
 const YES=['كفو!','صح عليك!','ممتازة!','بطلة!','هذي ثبتت!','رهيبة!'],NO=['بسيطة، نتعلمها الحين','ولا يهمك','قريبة، شوفي هنا','عادي، بترجع لك معدّلة'];
 function mark(good,c){const id=c.x.id,k=kind(c.x);S.q.shift();if(good){S.ok++;S.combo++;P.best=Math.max(P.best,S.combo);P.xp+=10+Math.min(10,S.combo);if(!S.rev)P[S.mp][k][id]=1;delete P.wrong[id];beep(520,680,S.combo>4?1040:820);if(S.combo%5===0)boom(60)}
- else{S.combo=0;S.miss++;P.wrong[id]=1;S.q.splice(Math.min(2,S.q.length),0,{x:c.x,v:c.v+1});beep(240,180)}save()}
+ else{S.combo=0;S.miss++;P.wrong[id]=1;S.q.splice(Math.min(2,S.q.length),0,{x:c.x,p:c.p,v:c.v+1});beep(240,180)}save()}
 const sname=c=>S.rev?'مراجعة أغلاطك':S.mp==='f'?nm(S):topic(c.x.tp).t;
 const tag=c=>`<span class="tg ${c.v?'ag':''}" style="align-self:flex-start">${c.v?'نفس المفهوم بسؤال معدّل':esc(sname(c))}</span>`;
-function mcq(c){const q=c.x,V=view(q,c.v),sh=shuf(V.o);
- app.innerHTML=`<div class="ses">${head()}<section class="q">${tag(c)}<div class="qt en">${esc(V.q)}</div>${trBox(q,c.v,V.q)}<div class="op">${sh.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join('')}</div></section><div id="fb"></div></div>`;
+// القسم الخامس: نفس التعريف مرة اختياري ومرة صح وخطأ. الغلط والمراجعة يقلبون النوع
+function mix(c){const n=c.p+c.v+(S.again?1:0);if(n%2){c.vf=(c.p>>1)+(c.v>>1);return mcq(c)}
+ const ref=c.x.id.slice(1),d=DEF.find(x=>x.id===c.x.id),o=other(d,1)[0];c.t={...TF.find(q=>q.id==='td'+ref),x:d.term+': '+o.a,xr:o.id.slice(1)};tf(c)}
+function mcq(c){const q=c.x,vf=c.vf??c.v,V=view(q,vf),sh=shuf(V.o);
+ app.innerHTML=`<div class="ses">${head()}<section class="q">${tag(c)}<div class="qt en">${esc(V.q)}</div>${trBox(q,vf,V.q)}<div class="op">${sh.map((o,i)=>`<button data-i="${i}">${esc(o)}</button>`).join('')}</div></section><div id="fb"></div></div>`;
  app.querySelectorAll('.op button').forEach(b=>b.onclick=()=>{const good=sh[b.dataset.i]===V.o[0];app.querySelectorAll('.op button').forEach(z=>{z.disabled=true;if(sh[z.dataset.i]===V.o[0])z.classList.add('ok')});if(!good)b.classList.add('no');mark(good,c);if(!(c.v%2)&&q.kw)$('.qt').innerHTML=hl(V.q,q.kw);
   $('#fb').innerHTML=`<div class="fb ${good?'ok':'no'}"><div class="fh">${bot(good?'yes':'sad')}<h3>${pick(good?YES:NO)}</h3></div>${good?'':`<p><b>الصح:</b></p><div class="en" style="font-weight:700">${esc(V.o[0])}</div>`}${!(c.v%2)&&q.kw?`<p><b>الكلمة اللي تدلك:</b> <bdi>${q.kw.split('|').map(w=>`<mark class="kw">${esc(w)}</mark>`).join(' ')}</bdi></p>`:''}<p><b>ليش؟</b> ${fmt(q.w)}</p><span class="hk"><b>كيف تتذكرينها:</b> ${fmt(q.h)}</span><button class="go w" id="nx">${good?'كملي':'فهمت، كملي'}</button></div>`;fin()})}
 const fin=()=>{const b=$('#nx');$('.top .bar i').style.width=S.ok/S.n*100+'%';b.onclick=next;b.focus({preventScroll:true});$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'})};
-function tf(c){const q=c.x,L=S.last=S.last||{};let k,s;if(!c.v&&q.q){k=q.k;s=q.q}else{k=q.id in L?!L[q.id]:Math.random()<.5;s=k?q.t:q.x}L[q.id]=k;
+function tf(c){const q=c.t||c.x,L=S.last=S.last||{};let k,s;if(!c.v&&q.q){k=q.k;s=q.q}else{k=q.id in L?!L[q.id]:Math.random()<.5;s=k?q.t:q.x}L[q.id]=k;
  app.innerHTML=`<div class="ses">${head()}<div class="flip"><div class="fl"><section class="q fr">${tag(c)}<div class="qt en" style="margin:0">${esc(s)}</div>${trBox(q,c.v,s)}</section><section class="q bk" id="bk"></section></div></div><div class="tf"><button class="t">صح True</button><button class="f">خطأ False</button></div></div>`;
  const a=v=>{const good=v===k;mark(good,c);const b=$('#bk');b.className='q bk '+(good?'ok':'no');
   b.innerHTML=`<div class="fh">${bot(good?'yes':'sad')}<div><h3>${pick(good?YES:NO)}</h3><b>الجواب: ${k?'صح (True)':'خطأ (False)'}</b></div></div>${k&&!q.q?'':`<p><b>${k?'المعلومة':'التصحيح'}:</b></p><div class="en" style="font-weight:700">${hl(q.t,q.ka)}</div>`}${q.kw&&!c.v?`<p><b>الكلمة اللي تدلك:</b> <bdi>${q.kw.split('|').map(w=>`<mark class="kw">${esc(w)}</mark>`).join(' ')}</bdi></p>`:''}<p>${fmt(q.w)}</p><span class="hk"><b>كيف تتذكرينها:</b> ${fmt(q.h)}</span>`;$('.fl').classList.add('on');$('.tf').outerHTML='<button class="go w" id="nx" style="margin-top:14px">كملي</button>';const n=$('#nx');n.onclick=next;n.focus({preventScroll:true});$('.top .bar i').style.width=S.ok/S.n*100+'%'};
