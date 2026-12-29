@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>خلية UX</title>
+<meta name="claude:search" content="موقع تدريب تفاعلي بأسلوب Quizlet Learn لمقرر User Experience Design: خلية نحل من 11 خلية، كل خلية لكتشر فيها ثلاث مراحل (اختياري، صح وخطأ، فراغات مع بوكس كلمات)، مع ترجمة لكل سؤال وشرح للجواب وليش الخيارات الثانية غلط. ألوان عسلية ونحلة مرسومة.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Lalezar&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffcf3f,#241505);--ink:light-dark(#2b1a0a,#fff3d6);--mut:light-dark(#6b4a1e,#d3b98a);--card:light-dark(#fffdf6,#382208);--in:light-dark(#fff3cf,#2a1806);--ln:light-dark(#e2b53a,#6b4715);--go:light-dark(#2b1a0a,#ffc93c);--goi:light-dark(#ffe9a8,#2b1a0a);--hon:light-dark(#ff8f1f,#ffb52e);--ok:light-dark(#0f7a45,#5fe0a0);--okb:light-dark(#dff5e6,#10402a);--no:light-dark(#c2274b,#ff8fa3);--nob:light-dark(#ffe3e8,#541a2a);--blu:light-dark(#0b5fa8,#8fd0ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip;min-height:100vh}
+h1,h2,h3,.dis{font-family:Lalezar,"IBM Plex Sans Arabic",Tahoma,sans-serif;font-weight:400;line-height:1.2;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}:is(button,input,summary):focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+.en{direction:ltr;text-align:left;unicode-bidi:isolate}p{margin:0}
+.go{border:0;background:var(--go);color:var(--goi);font-weight:700;border-radius:14px;padding:12px 22px;min-height:50px}.gh{border:2px solid var(--ink);background:transparent;border-radius:14px;padding:8px 16px;min-height:46px;font-weight:700}
+.bar{height:12px;border-radius:9px;background:var(--in);overflow:hidden}.bar i{display:block;height:100%;background:var(--hon);transition:width .4s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{max-width:1160px;margin:0 auto;padding:22px 16px 0;display:grid;gap:18px;align-items:center}
+@media(min-width:900px){.top{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}}
+.top h1{font-size:clamp(44px,9vw,76px)}.top p{font-size:18px;font-weight:500;max-width:30em;margin:6px 0 14px}.sum{display:flex;gap:12px;align-items:center;max-width:430px}.sum .bar{flex:1;background:var(--card)}.sum b{font-size:20px}
+.act{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+#hive{width:100%;display:block;overflow:visible}#hive g[role=button]{cursor:pointer}#hive g:focus-visible{outline:none}#hive g:focus-visible .o{stroke:var(--blu);stroke-width:6}
+#hive .c{fill:var(--card)}#hive .f{fill:var(--hon);transition:y .5s}#hive .o{fill:none;stroke:var(--ln);stroke-width:3}#hive .on .o{stroke:var(--ink);stroke-width:6}#hive text{text-anchor:middle;fill:var(--ink);font-family:Lalezar,Tahoma,sans-serif}#hive .dn text,#hive .dl text+text{fill:#2b1a0a}
+.bee{animation:fly 5s ease-in-out infinite}@keyframes fly{50%{transform:translate(-14px,-9px)}}
+.pan{background:var(--card);margin-top:22px;padding:26px 16px 70px;min-height:50vh}.pan>div{max-width:1130px;margin:0 auto}.pan h2{font-size:clamp(28px,5vw,40px)}.pan h2 small{display:block;font:500 17px/1.5 "IBM Plex Sans Arabic",Tahoma,sans-serif;color:var(--mut)}
+.sts{display:grid;gap:26px;margin:20px 0}@media(min-width:820px){.sts{grid-template-columns:repeat(3,minmax(0,1fr))}}.sts h3{font-size:25px;display:flex;justify-content:space-between;align-items:baseline}.sts h3 span{font-size:18px;color:var(--mut)}
+.rs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:10px}
+.r{border:2px solid var(--ln);background:var(--in);border-radius:14px;padding:10px;min-height:70px;font-weight:700;text-align:center}.r small{display:block;font-weight:500;color:var(--mut)}.r:hover{border-color:var(--ink)}.r.fin{border-color:var(--ok)}.r.now{background:var(--hon);border-color:var(--hon);color:#2b1a0a}.r.now small{color:#2b1a0a}.r.cur{outline:4px solid var(--ink)}
+details summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
+.qa h4{margin:18px 0 6px;font-size:18px}.qa div{border-top:1px solid var(--ln);padding:9px 0}.qa b{color:var(--ok)}
+</style>
+<style>
+.ses{max-width:790px;margin:0 auto;padding:16px 16px 60px}.hd{display:flex;gap:10px;align-items:center;margin-bottom:14px}.hd .bar{flex:1;background:var(--card)}.x{width:46px;height:46px;border-radius:14px;border:2px solid var(--ink);background:transparent;font-size:19px;flex:none}
+.q{background:var(--card);border-radius:22px;padding:clamp(16px,4vw,28px)}.tg{font-size:15px;color:var(--mut);font-weight:500}.ag{color:var(--no);font-weight:700}
+.qt{font-size:clamp(19px,4.4vw,24px);font-weight:700;line-height:1.5;margin:8px 0 12px;overflow-wrap:anywhere}
+.tr{margin-bottom:14px}.tr summary{display:inline-flex;border:2px solid var(--blu);color:var(--blu);border-radius:12px;padding:4px 16px;min-height:44px;list-style:none}.tr summary::-webkit-details-marker{display:none}.tr[open] summary{background:var(--blu);color:var(--card)}.tr p{margin-top:8px}
+.op{display:grid;gap:10px}.op button{border:2px solid var(--ln);background:var(--in);border-radius:14px;padding:12px 16px;min-height:54px;direction:ltr;text-align:left;overflow-wrap:anywhere}.op button:not(:disabled):hover{border-color:var(--ink)}.op button:disabled,.wb button:disabled{cursor:default;color:inherit}.op .ok{background:var(--okb);border-color:var(--ok);font-weight:700}.op .no{background:var(--nob);border-color:var(--no)}
+.tf{grid-template-columns:1fr 1fr}.tf button{text-align:center;font-weight:700;font-size:21px;min-height:66px}
+.wb{border:2px dashed var(--ln);border-radius:14px;padding:4px 14px 12px;margin-bottom:12px}.wb>div{display:flex;flex-wrap:wrap;gap:8px;direction:ltr}.wb button{border:2px solid var(--ln);background:var(--in);border-radius:11px;padding:6px 13px;min-height:44px;font-weight:500}.wb .us{opacity:.45;text-decoration:line-through}
+.ex{list-style:none;margin:8px 0 0;padding:0}.ex li{padding:12px 0;border-top:1px solid var(--ln)}.ex li:first-child{border:0}.ex .eg{font-weight:700;font-size:18px;line-height:1.55;color:var(--blu);margin-bottom:4px}.ex .sh{color:var(--mut)}.les h2{font-size:32px;margin:6px 0}.les h3{font-size:24px;margin-top:22px;padding-top:16px;border-top:2px solid var(--ln)}.les .tn{color:var(--mut);font-size:15px;text-align:right}.stk{position:sticky;bottom:0;padding:12px 0;background:var(--bg)}.stk .go{width:100%}
+.fi{display:flex;gap:10px;flex-wrap:wrap}.fi input{flex:1 1 220px;font:500 18px/1.5 "IBM Plex Sans Arabic",sans-serif;direction:ltr;text-align:left;border:2px solid var(--ln);background:var(--in);color:var(--ink);border-radius:14px;padding:10px 14px;min-height:52px}
+.fb{border-radius:22px;padding:18px clamp(16px,4vw,26px);margin-top:14px;background:var(--okb)}.fb.bad{background:var(--nob)}.fb h3{font-size:27px;color:var(--ok)}.fb.bad h3{color:var(--no)}.fb dl{margin:8px 0 0}.fb dt{font-weight:700;margin-top:12px}.fb dd{margin:0}.fb dd.en{font-weight:700;color:var(--ok)}.fb .go{margin-top:16px;width:100%}.fb details p{margin:6px 0}
+.end{text-align:center;display:grid;gap:12px;max-width:400px;margin:0 auto;padding-top:20px}.end h2{font-size:42px}.end small{display:block;font-weight:500}.end svg{width:190px;margin:0 auto}
+dialog{border:0;border-radius:22px;background:var(--card);color:var(--ink);width:min(94vw,680px);max-height:86vh;overflow:auto;padding:0 18px 20px;direction:rtl}dialog::backdrop{background:#1a0e02b0}.dh{position:sticky;top:0;background:var(--card);display:flex;justify-content:space-between;align-items:center;padding:14px 0 8px}.dh h2{font-size:28px}.ls{display:flex;flex-wrap:wrap;gap:8px}.ls button{border:2px solid var(--ln);background:var(--in);border-radius:11px;min-width:46px;min-height:44px;font-weight:700}.ls .on{background:var(--go);color:var(--goi);border-color:var(--go)}dialog h3{font-size:21px;margin-top:16px}
+</style>
+<main id="app"></main>
+<script src="data.js"></script>
+<script>
+{
+const $=s=>document.querySelector(s),app=$('#app'),KEY='ux-final-v1';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+// المعادلات داخل النص العربي تنقرأ من اليسار
+const ar=s=>String(s).split(/([\w√(][\w√().]*(?:\s?[-+×÷=≈\/±]\s?[\w√(](?:[\w√().]*[\w)])?)+)/).map((x,i)=>i%2?`<bdi dir="ltr">${esc(x)}</bdi>`:esc(x)).join('');
+// الشرح: المصطلحات الإنجليزية بارزة
+const EQ=/([\w√(][\w√().]*(?:\s?[-+×÷=≈±]\s?[\w√(](?:[\w√().\/]*[\w)])?)+)/;
+const ex=s=>s.split(EQ).map((x,i)=>i%2&&/[+×÷=≈±]/.test(x)?`<bdi dir="ltr" style="white-space:nowrap"><b>${esc(x)}</b></bdi>`:x.split(/(\d*[A-Za-z][\w\/.-]*(?: [A-Za-z][\w\/.-]*)*)/).map((y,j)=>j%2?`<bdi dir="ltr"><b>${esc(y.replace(/\.$/,''))}</b></bdi>${y.endsWith('.')?'.':''}`:esc(y)).join('')).join('');
+const exl=t=>`<ul class="ex">${t[2].map(x=>`<li><p class="en eg">${esc(x[0])}</p><p>${ex(x[1])}</p>${x[2]?`<p class="sh"><b>الشرح:</b> ${ex(x[2])}</p>`:''}</li>`).join('')}</ul>`;
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const SH=['مقدمة','الإدراك','العملية','المتطلبات','البيانات','المستخدمين','التصميم','التقييم','النماذج','التقنيات','الأخلاق'];
+const ST=[['m','اختياري'],['t','صح وخطأ'],['f','فراغات']],stn=k=>ST.find(s=>s[0]===k)[1];
+let P={d:{},w:{},l:0,e:{}};try{P={...P,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const all=C.flatMap(L=>[...L.m,...L.t,...L.f]),num=a=>a.filter(q=>P.d[q.id]).length;
+// كل مرحلة تنقسم لجولات متساوية تقريبًا من 10 أسئلة
+const cut=a=>{const n=a.length?Math.max(1,Math.round(a.length/10)):0,o=[];for(let i=0;i<n;i++)o.push(a.slice(Math.round(i*a.length/n),Math.round((i+1)*a.length/n)));return o};
+// الأسئلة المضافة لاحقًا (y) في جولات بعد الأصلية، فما يتغير التقدم المحفوظ
+const rounds=(l,k)=>[...cut(C[l][k].filter(q=>!q.y)),...cut(C[l][k].filter(q=>q.y))];
+const flat=C.flatMap((L,l)=>ST.flatMap(([k])=>rounds(l,k).map((it,r)=>({l,k,r,it}))));
+const same=(a,b)=>a&&b&&a.l===b.l&&a.k===b.k&&a.r===b.r,name=x=>`لكتشر ${x.l+1}، ${stn(x.k)}، جولة ${x.r+1}`;
+const left=x=>x.it.some(q=>!P.d[q.id]),find=(l,k,r)=>flat.find(x=>x.l===l&&x.k===k&&x.r===r);
+const bee=`<path d="M-8-14c-22-34-50-16-34 6 6 9 22 12 34 6zM6-14c4-38 38-34 34-8-3 13-20 20-34 14z" fill="#e9f6ff" stroke="#2b1a0a" stroke-width="3"/><ellipse rx="34" ry="24" fill="#ffd23c" stroke="#2b1a0a" stroke-width="3.5"/><path d="M-9-23Q-2 0-9 23M9-23Q16 0 9 23" stroke="#2b1a0a" stroke-width="9" fill="none"/><circle cx="-22" cy="-5" r="3.6" fill="#2b1a0a"/><path d="M-27 5q5 6 11 1M-26-19q-6-12-14-10M-18-22q-2-12-10-16" stroke="#2b1a0a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34-3l11 3-11 4z" fill="#2b1a0a"/>`;
+let S=null,back=null;
+
+function hive(){const R=58,w=R*Math.sqrt(3),pos=[];[4,3,4].forEach((n,y)=>{for(let i=0;i<n;i++)pos.push([(4-n)*w/2+w/2+(n-1-i)*w,R+y*R*1.5])});
+ const H=pos.map(([x,y],l)=>{const L=C[l],a=[...L.m,...L.t,...L.f],p=num(a)/a.length,h=[0,1,2,3,4,5].map(i=>{const t=Math.PI/3*i-Math.PI/2;return(x+(R-3)*Math.cos(t)).toFixed(1)+','+(y+(R-3)*Math.sin(t)).toFixed(1)}).join(' ');
+  return `<g role="button" tabindex="0" data-l="${l}" aria-label="لكتشر ${l+1}، ${SH[l]}، ${Math.round(p*100)}%" class="${l===P.l?'on':''} ${p>.7?'dn':p>.28?'dl':''}"><clipPath id="h${l}"><polygon points="${h}"/></clipPath><polygon class="c" points="${h}"/><rect class="f" clip-path="url(#h${l})" x="${x-R}" y="${y+R-2*R*p}" width="${2*R}" height="${2*R}"/><polygon class="o" points="${h}"/><text x="${x}" y="${y+4}" font-size="34">${l+1}</text><text x="${x}" y="${y+25}" font-size="16.5">${SH[l]}</text></g>`}).join('');
+ return `<svg id="hive" viewBox="-6 -8 ${w*4+12} ${R*5+16}">${H}<g class="bee"><g transform="translate(${w*.42} ${R*2.75}) scale(.62)">${bee}</g></g></svg>`}
+
+const rbtn=(x,cur)=>{const n=num(x.it),L=x.it.length;return `<button class="r ${n===L?'fin':''} ${cur?'cur':''}" data-x="${flat.indexOf(x)}">${n===L?'✓ ':''}جولة ${x.r+1}<small>${cur?'أنتِ هنا':n+'/'+L}</small></button>`};
+function home(){S=null;const L=C[P.l],n=num(all),nx=flat.find(x=>x.l===P.l&&left(x))||flat.find(left),W=all.filter(q=>P.w[q.id]);
+ app.innerHTML=`<section class="top"><div><h1>خلية UX</h1><p>كل خلية لكتشر. جاوبي صح وتمتلي عسل: اختياري، ثم صح وخطأ، ثم فراغات.</p><div class="sum"><div class="bar"><i style="width:${n/all.length*100}%"></i></div><b>${n} من ${all.length}</b></div><div class="act">${nx?`<button class="go" id="go">${n?'كملي':'ابدئي'}: ${name(nx)}</button>`:''}${W.length?`<button class="gh" id="wr">راجعي أغلاطك (${W.length})</button>`:''}</div></div>${hive()}</section>
+ <section class="pan"><div><h2>لكتشر ${L.n}: ${L.ar}<small class="en" style="text-align:right">${esc(L.en)}</small></h2>
+ <div class="sts">${ST.map(([k,t])=>`<div><h3>${t}<span>${num(L[k])}/${L[k].length}</span></h3><div class="rs">${flat.filter(x=>x.l===P.l&&x.k===k).map(x=>rbtn(x)).join('')}</div></div>`).join('')}</div>
+ <details class="qa"><summary>كل نقاط اللكتشر سؤال وجواب، للمراجعة السريعة</summary>${L.tp.map((t,i)=>`<h4>${esc(t[1])}</h4>${L.m.filter(q=>q.k===i).map(q=>`<div class="en">${esc(q.q)}<br><b>${esc(q.o)}</b></div>`).join('')}`).join('')}</details><details class="qa"><summary>شرح اللكتشر كامل</summary>${L.tp.map(t=>`<h4>${esc(t[1])}</h4>${exl(t)}`).join('')}</details>
+ <details><summary>خيارات</summary><button class="gh" id="rs">امسحي التقدم وابدئي من جديد</button></details></div></section>`;
+ const N=$('.r:not(.fin)');if(N)N.classList.add('now');
+ if(nx)$('#go').onclick=()=>start(nx);if(W.length)$('#wr').onclick=()=>start({rev:1,it:W});
+ app.querySelectorAll('#hive [data-l]').forEach(g=>{const f=()=>{P.l=+g.dataset.l;save();const y=scrollY;home();scrollTo(0,y);if(innerWidth<900)$('.pan').scrollIntoView({behavior:'smooth'})};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
+ app.querySelectorAll('.r').forEach(b=>b.onclick=()=>start(flat[b.dataset.x]));
+ $('#rs').onclick=e=>{if(e.target.dataset.y){P={d:{},w:{},l:0,e:{}};save();home()}else{e.target.dataset.y=1;e.target.textContent='متأكدة؟ اضغطي مرة ثانية ويتمسح كل شي'}}}
+
+function start(x){const re=!x.rev&&!left(x);S={x,q:(x.rev||re?x.it:x.it.filter(q=>!P.d[q.id])).map(q=>({q,v:0})),re,n:0,bad:0,bank:x.rev?null:shuf(x.it.filter(q=>q.r&&Array.isArray(q.o)))};S.n=S.q.length;S.left=S.n;if(!x.rev){P.l=x.l;save()}if(x.k==='m'&&!P.e[ek(x)])lesson(x);else next()}
+const ek=x=>'en'+x.l+'-'+x.r;
+// شرح مواضيع الجولة قبل أسئلة الاختياري
+function lesson(x){const L=C[x.l],K=[...new Set(x.it.map(q=>q.k))];
+ app.innerHTML=`<div class="ses"><div class="hd"><button class="x" aria-label="القائمة الرئيسية">✕</button><button class="gh pk">المراحل</button></div><section class="q les"><div class="tg">${name(x)}</div><h2>افهمي أول، بعدين جاوبي</h2>${K.map(k=>`<h3>${esc(L.tp[k][1])}</h3><p class="en tn">${esc(L.tp[k][0])}</p>${exl(L.tp[k])}`).join('')}</section><div class="stk"><button class="go" id="sq">فهمت، يلا الأسئلة</button></div></div>`;
+ scrollTo(0,0);$('.x').onclick=home;$('#sq').onclick=()=>{P.e[ek(x)]=1;save();next()}}
+const kind=q=>q.id.replace(/\d/g,''),lec=q=>C[parseInt(q.id)-1];
+const hd=()=>`<div class="hd"><button class="x" aria-label="القائمة الرئيسية">✕</button><button class="gh pk">المراحل</button><div class="bar"><i style="width:${(1-S.left/S.n)*100}%"></i></div><b>${S.n-S.left}/${S.n}</b></div>`;
+function next(){const c=S.q.shift();if(!c)return finish();const q=c.q,k=kind(q),L=lec(q);S.c=c;
+ const req=k==='t'?'تقرين الجملة كلها وتحكمين: True إذا صحيحة، وFalse إذا فيها جزء غلط.':q.r;
+ let body;
+ if(k==='m'){c.o=shuf([q.o,...q.x.map(x=>x[0])]);body=`<div class="op">${c.o.map(o=>`<button>${esc(o)}</button>`).join('')}</div>`}
+ else if(k==='t')body='<div class="op tf"><button>True</button><button>False</button></div>';
+ else{const B=S.bank||shuf([q,...shuf(L.f.filter(z=>z!==q)).slice(0,5)]);body=`<details class="wb" open><summary>بوكس الكلمات</summary><div>${B.map(z=>`<button class="${z!==q&&P.d[z.id]&&!S.re?'us':''}">${esc(z.o[0])}</button>`).join('')}</div></details><form class="fi"><input id="a" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="اضغطي كلمة أو اكتبيها" aria-label="جوابك"><button class="go">تحققي</button></form>`}
+ app.innerHTML=`<div class="ses">${hd()}<section class="q"><div class="tg">لكتشر ${L.n}، ${esc(L.tp[q.k][1])}${c.v?' <span class="ag">رجع لك عشان يثبت</span>':''}</div><div class="qt en">${esc(q.q)}</div><details class="tr"><summary>ترجمي السؤال</summary><p><b>الترجمة:</b> ${ar(q.a)}</p><p><b>المطلوب:</b> ${ar(req)}</p></details>${body}</section><div id="fb" aria-live="polite"></div></div>`;
+ scrollTo(0,0);$('.x').onclick=home;
+ if(k==='f'){$('.fi').onsubmit=e=>{e.preventDefault();const v=$('#a').value.trim();if(v)fill(q,v,req)};app.querySelectorAll('.wb button').forEach(b=>b.onclick=()=>{$('#a').value=b.textContent})}
+ else app.querySelectorAll('.op button').forEach((b,i)=>b.onclick=()=>pick(q,k,b,k==='m'?c.o[i]:i===0,req))}
+function mark(good){const q=S.c.q;if(good){S.left--;P.d[q.id]=1;if(S.x.rev||S.c.v===0)delete P.w[q.id]}else{if(!S.c.v)S.bad++;P.w[q.id]=1;S.q.splice(Math.min(3,S.q.length),0,{q,v:S.c.v+1})}save()}
+function pick(q,k,b,v,req){const good=k==='m'?v===q.o:v===!!q.v;app.querySelectorAll('.op button').forEach((z,i)=>{z.disabled=true;if(k==='m'?S.c.o[i]===q.o:(i===0)===!!q.v)z.classList.add('ok')});if(!good)b.classList.add('no');
+ const more=k==='m'?`<details><summary>${good?'ليش الباقي غلط؟':'وباقي الخيارات؟'}</summary>${q.x.filter(x=>x[0]!==v).map(x=>`<p><bdi class="en"><b>${esc(x[0])}</b></bdi><br>${ar(x[1])}</p>`).join('')}</details>`:'';
+ const why=k==='m'?(q.x.find(x=>x[0]===v)||[])[1]:q.v?'اخترتي False، يعني اعتبرتي الجملة غلط، وهي صحيحة كلها ما فيها أي جزء غلط.':'اخترتي True، يعني وافقتي على الجملة كلها، وفيها جزء غلط يخليها False.';
+ show(q,good,req,k==='m'?q.o:q.v?'True':'False',k==='m'?v:v?'True':'False',why,more,q.c)}
+const norm=s=>s.toLowerCase().replace(/[^a-z0-9.]+/g,' ').trim(),dist=(a,b)=>{let p=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){const c=[i];for(let j=1;j<=b.length;j++)c[j]=Math.min(p[j]+1,c[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=c}return p[b.length]};
+// كلمات قريبة بالحروف وعكس المعنى: ما تنحسب خطأ إملائي
+const ANTI=new Set(['effective','deductive','subjective','structured','synchronous','inconsistent','infrequent','recognition','formal','conceptual','low fidelity','low']);
+const grade=(q,v)=>{const n=norm(v),A=q.o.map(norm);if(A.includes(n))return 2;if(ANTI.has(n)||/\d/.test(A[0]))return 0;if(all.some(z=>z!==q&&kind(z)==='f'&&z.o.map(norm).includes(n)))return 0;return A.some(a=>a.length>4&&dist(a,n)<=(a.length>8?2:1))?1:0};
+function fill(q,v,req){const g=grade(q,v);$('.fi').querySelectorAll('input,button').forEach(e=>e.disabled=true);app.querySelectorAll('.wb button').forEach(b=>b.disabled=true);
+ const o=all.find(z=>z!==q&&kind(z)==='f'&&z.o.map(norm).includes(norm(v)));
+ const why=o?`هذي الكلمة جواب جملة ثانية: <span class="en" style="display:block">${esc(o.q)}</span>${ar(o.w)}`:'كلمتك ما تكمل معنى الجملة. ارجعي للمطلوب فوق وشوفي وش نوع الكلمة اللي يبيها.';
+ show(q,g>0,req,q.o[0],v,why,g===1?`<p style="margin-top:10px">انتبهي للإملاء، تنكتب كذا: <bdi class="en"><b>${esc(q.o[0])}</b></bdi></p>`:'','',!!o)}
+function show(q,good,req,ans,mine,why,more,cor){mark(good);const again=!good;
+ $('.hd .bar i').style.width=(1-S.left/S.n)*100+'%';$('.hd b').textContent=S.n-S.left+'/'+S.n;const T=$('.tr');if(!good)T.open=false;
+ const w=kind(q)==='f'&&why.startsWith('هذي الكلمة جواب')?why:ar(why||'');
+ $('#fb').innerHTML=good?`<section class="fb"><h3>صح عليك</h3><dl><dt>ليش صح؟</dt><dd>${ar(q.w)}</dd>${cor?`<dt>الجملة الصحيحة</dt><dd class="en">${esc(cor)}</dd>`:''}</dl>${more}<button class="go" id="nx">كملي</button></section>`
+ :`<section class="fb bad"><h3>مو هذا، خلينا نفهمه</h3><dl><dt>السؤال يقول</dt><dd>${ar(q.a)}</dd><dt>المطلوب منك</dt><dd>${ar(req)}</dd><dt>المفروض يكون جوابك</dt><dd class="en">${esc(ans)}</dd><dd>${ar(q.w)}</dd>${cor?`<dt>الجملة الصحيحة</dt><dd class="en">${esc(cor)}</dd>`:''}<dt>ليش مو <bdi class="en">${esc(mine)}</bdi>؟</dt><dd>${w}</dd></dl>${more}<details><summary>اشرحي لي الموضوع كامل</summary>${exl(lec(q).tp[q.k])}</details><button class="go" id="nx">فهمت، كملي</button></section>`;
+ $('#nx').onclick=next;$('#nx').focus({preventScroll:true});$('#fb').scrollIntoView({behavior:'smooth',block:'nearest'})}
+function finish(){const {x,bad,n,re}=S;if(back&&(same(back,x)||!left(back)))back=null;const bk=back,i=flat.indexOf(x);let nx=x.rev?null:flat[i+1];if(same(nx,bk))nx=null;
+ const L=!x.rev&&C[x.l],ds=L&&!re&&L[x.k].every(q=>P.d[q.id]),dl=ds&&[...L.m,...L.t,...L.f].every(q=>P.d[q.id]);S={x,done:1};
+ app.innerHTML=`<div class="ses"><div class="end"><svg viewBox="-60 -50 120 86">${bee}</svg><h2>${dl?`ختمتي لكتشر ${x.l+1}!`:ds?`خلصتي ${stn(x.k)}!`:x.rev?'راجعتي أغلاطك!':'خلصتي الجولة!'}</h2><p>${bad?`${n-bad} صح من أول مرة، و${bad} تعلمتيها.`:'كلها صح من أول مرة.'}</p>${bk?`<button class="go" id="bk">كملي من وين وقفتي<small>${name(bk)}</small></button>`:''}${nx?`<button class="${bk?'gh':'go'}" id="n2">المرحلة اللي بعدها<small>${name(nx)}</small></button>`:''}<button class="gh pk">ارجعي لمرحلة تراجعينها</button><button class="gh" id="hm">القائمة الرئيسية</button></div></div>`;
+ scrollTo(0,0);if(bk)$('#bk').onclick=()=>{back=null;start(bk)};if(nx)$('#n2').onclick=()=>start(nx);$('#hm').onclick=home}
+function picker(){const D=document.createElement('dialog');let l=S&&S.x&&!S.x.rev?S.x.l:P.l;const shut=()=>{D.close();D.remove()};document.body.append(D);
+ const draw=()=>{D.innerHTML=`<div class="dh"><h2>المراحل</h2><button class="x" aria-label="إغلاق">✕</button></div><div class="ls">${C.map((L,i)=>`<button class="${i===l?'on':''}" data-l="${i}" aria-label="لكتشر ${i+1}">${i+1}</button>`).join('')}</div><p style="margin-top:10px"><b>لكتشر ${l+1}: ${C[l].ar}</b>. الجولة اللي خلصتيها ترجع كاملة للمراجعة.</p>${ST.map(([k,t])=>`<h3>${t}</h3><div class="rs">${flat.filter(x=>x.l===l&&x.k===k).map(x=>rbtn(x,S&&!S.done&&same(S.x,x))).join('')}</div>`).join('')}`;
+  D.querySelector('.x').onclick=shut;D.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{l=+b.dataset.l;draw()});
+  D.querySelectorAll('.r').forEach(b=>b.onclick=()=>{const x=flat[b.dataset.x];shut();if(b.classList.contains('cur'))return;if(S&&S.c&&!S.done&&!S.x.rev&&!S.re&&left(S.x))back=S.x;start(x)})};
+ draw();D.onclick=e=>{if(e.target===D)shut()};D.oncancel=()=>setTimeout(()=>D.remove());D.showModal()}
+app.addEventListener('click',e=>{if(e.target.closest('.pk'))picker()});
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||$('dialog')||!S)return;const b=app.querySelectorAll('.op button')[e.key-1];if(b&&!b.disabled)b.click()});
+self.__t={get S(){return S},get P(){return P},flat,all,grade,start,home};
+home();
+}
+</script>
+</body>
+</html>
