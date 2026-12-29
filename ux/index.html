@@ -33,10 +33,12 @@ button{font:inherit;color:inherit;cursor:pointer}:is(button,input,summary):focus
 .rs{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px;margin-top:10px}
 .r{border:2px solid var(--ln);background:var(--in);border-radius:14px;padding:10px;min-height:70px;font-weight:700;text-align:center}.r small{display:block;font-weight:500;color:var(--mut)}.r:hover{border-color:var(--ink)}.r.fin{border-color:var(--ok)}.r.now{background:var(--hon);border-color:var(--hon);color:#2b1a0a}.r.now small{color:#2b1a0a}.r.cur{outline:4px solid var(--ink)}
 details summary{cursor:pointer;font-weight:700;min-height:40px;display:flex;align-items:center}
+.mk{background:var(--in);border:2px dashed var(--ink);border-radius:16px;padding:14px;margin-top:16px}textarea{width:100%;font:500 16px/1.5 monospace;background:var(--in);color:var(--ink);border:2px solid var(--ln);border-radius:12px;padding:10px;overflow-wrap:anywhere;margin-top:8px}
 .qa h4{margin:18px 0 6px;font-size:18px}.qa div{border-top:1px solid var(--ln);padding:9px 0}.qa b{color:var(--ok)}
 </style>
 <style>
 .ses{max-width:790px;margin:0 auto;padding:16px 16px 60px}.hd{display:flex;gap:10px;align-items:center;margin-bottom:14px}.hd .bar{flex:1;background:var(--card)}.x{width:46px;height:46px;border-radius:14px;border:2px solid var(--ink);background:transparent;font-size:19px;flex:none}
+.hd .gh{flex:none;white-space:nowrap}@media(max-width:560px){.hd{flex-wrap:wrap}.hd .gh{padding:8px 12px}.hd .bar{order:9;flex:1 0 100%}.hd b{margin-inline-start:auto}}
 .q{background:var(--card);border-radius:22px;padding:clamp(16px,4vw,28px)}.tg{font-size:15px;color:var(--mut);font-weight:500}.ag{color:var(--no);font-weight:700}
 .qt{font-size:clamp(19px,4.4vw,24px);font-weight:700;line-height:1.5;margin:8px 0 12px;overflow-wrap:anywhere}
 .tr{margin-bottom:14px}.tr summary{display:inline-flex;border:2px solid var(--blu);color:var(--blu);border-radius:12px;padding:4px 16px;min-height:44px;list-style:none}.tr summary::-webkit-details-marker{display:none}.tr[open] summary{background:var(--blu);color:var(--card)}.tr p{margin-top:8px}
@@ -75,7 +77,12 @@ const flat=C.flatMap((L,l)=>ST.flatMap(([k])=>rounds(l,k).map((it,r)=>({l,k,r,it
 const same=(a,b)=>a&&b&&a.l===b.l&&a.k===b.k&&a.r===b.r,name=x=>`لكتشر ${x.l+1}، ${stn(x.k)}، جولة ${x.r+1}`;
 const left=x=>x.it.some(q=>!P.d[q.id]),find=(l,k,r)=>flat.find(x=>x.l===l&&x.k===k&&x.r===r);
 const bee=`<path d="M-8-14c-22-34-50-16-34 6 6 9 22 12 34 6zM6-14c4-38 38-34 34-8-3 13-20 20-34 14z" fill="#e9f6ff" stroke="#2b1a0a" stroke-width="3"/><ellipse rx="34" ry="24" fill="#ffd23c" stroke="#2b1a0a" stroke-width="3.5"/><path d="M-9-23Q-2 0-9 23M9-23Q16 0 9 23" stroke="#2b1a0a" stroke-width="9" fill="none"/><circle cx="-22" cy="-5" r="3.6" fill="#2b1a0a"/><path d="M-27 5q5 6 11 1M-26-19q-6-12-14-10M-18-22q-2-12-10-16" stroke="#2b1a0a" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M34-3l11 3-11 4z" fill="#2b1a0a"/>`;
-let S=null,back=null;
+let S=null,back=null,MK=0;
+try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist().catch(()=>{})}catch(e){}
+// كود التقدم: خانة لكل سؤال، بترتيب الأرقام
+const IDS=all.map(q=>q.id).sort();
+const code=()=>{const b=new Uint8Array(Math.ceil(IDS.length/8));IDS.forEach((id,i)=>{if(P.d[id])b[i>>3]|=1<<(i&7)});return'UX1-'+btoa(String.fromCharCode(...b))};
+const load=s=>{const m=s.replace(/\s/g,'').match(/UX1-([A-Za-z0-9+/=]+)/);if(!m)return-1;let b;try{b=atob(m[1])}catch(e){return-1}if(b.length!==Math.ceil(IDS.length/8))return-1;let n=0;IDS.forEach((id,i)=>{if(b.charCodeAt(i>>3)>>(i&7)&1){if(!P.d[id])n++;P.d[id]=1}});save();return n};
 
 function hive(){const R=58,w=R*Math.sqrt(3),pos=[];[4,3,4].forEach((n,y)=>{for(let i=0;i<n;i++)pos.push([(4-n)*w/2+w/2+(n-1-i)*w,R+y*R*1.5])});
  const H=pos.map(([x,y],l)=>{const L=C[l],a=[...L.m,...L.t,...L.f],p=num(a)/a.length,h=[0,1,2,3,4,5].map(i=>{const t=Math.PI/3*i-Math.PI/2;return(x+(R-3)*Math.cos(t)).toFixed(1)+','+(y+(R-3)*Math.sin(t)).toFixed(1)}).join(' ');
@@ -86,23 +93,28 @@ const rbtn=(x,cur)=>{const n=num(x.it),L=x.it.length;return `<button class="r ${
 function home(){S=null;const L=C[P.l],n=num(all),nx=flat.find(x=>x.l===P.l&&left(x))||flat.find(left),W=all.filter(q=>P.w[q.id]);
  app.innerHTML=`<section class="top"><div><h1>خلية UX</h1><p>كل خلية لكتشر. جاوبي صح وتمتلي عسل: اختياري، ثم صح وخطأ، ثم فراغات.</p><div class="sum"><div class="bar"><i style="width:${n/all.length*100}%"></i></div><b>${n} من ${all.length}</b></div><div class="act">${nx?`<button class="go" id="go">${n?'كملي':'ابدئي'}: ${name(nx)}</button>`:''}${W.length?`<button class="gh" id="wr">راجعي أغلاطك (${W.length})</button>`:''}</div></div>${hive()}</section>
  <section class="pan"><div><h2>لكتشر ${L.n}: ${L.ar}<small class="en" style="text-align:right">${esc(L.en)}</small></h2>
- <div class="sts">${ST.map(([k,t])=>`<div><h3>${t}<span>${num(L[k])}/${L[k].length}</span></h3><div class="rs">${flat.filter(x=>x.l===P.l&&x.k===k).map(x=>rbtn(x)).join('')}</div></div>`).join('')}</div>
+ ${MK?`<div class="mk"><b>اضغطي على كل جولة خلصتيها وتتعلّم. ضغطة ثانية ترجعها.</b><div class="act"><button class="gh" id="ma">علّمي لكتشر ${L.n} كاملة</button><button class="go" id="mx">خلصت التعليم</button></div></div>`:''}<div class="sts">${ST.map(([k,t])=>`<div><h3>${t}<span>${num(L[k])}/${L[k].length}</span></h3><div class="rs">${flat.filter(x=>x.l===P.l&&x.k===k).map(x=>rbtn(x)).join('')}</div></div>`).join('')}</div>
  <details class="qa"><summary>كل نقاط اللكتشر سؤال وجواب، للمراجعة السريعة</summary>${L.tp.map((t,i)=>`<h4>${esc(t[1])}</h4>${L.m.filter(q=>q.k===i).map(q=>`<div class="en">${esc(q.q)}<br><b>${esc(q.o)}</b></div>`).join('')}`).join('')}</details><details class="qa"><summary>شرح اللكتشر كامل</summary>${L.tp.map(t=>`<h4>${esc(t[1])}</h4>${exl(t)}`).join('')}</details>
+ <details id="bk0"><summary>راح تقدمك؟ رجّعيه أو انقليه</summary><p>علّمي الجولات اللي خلصتيها قبل، وكملي من بعدها:</p><button class="go" id="mm">علّمي اللي خلصتيه</button><p style="margin-top:14px">أو انسخي كود تقدمك واحفظيه عندك في الملاحظات. تلصقينه في أي جهاز أو رابط ويرجع لك كل شي:</p><textarea id="cd" class="en" rows="4" aria-label="كود التقدم" spellcheck="false">${code()}</textarea><div class="act" style="margin-top:6px"><button class="gh" id="cp">انسخي الكود</button><button class="gh" id="ld">رجّعي التقدم من الكود</button></div><p id="cm" aria-live="polite"></p></details>
  <details><summary>خيارات</summary><button class="gh" id="rs">امسحي التقدم وابدئي من جديد</button></details></div></section>`;
- const N=$('.r:not(.fin)');if(N)N.classList.add('now');
+ const N=$('.r:not(.fin)');if(N&&!MK)N.classList.add('now');
  if(nx)$('#go').onclick=()=>start(nx);if(W.length)$('#wr').onclick=()=>start({rev:1,it:W});
  app.querySelectorAll('#hive [data-l]').forEach(g=>{const f=()=>{P.l=+g.dataset.l;save();const y=scrollY;home();scrollTo(0,y);if(innerWidth<900)$('.pan').scrollIntoView({behavior:'smooth'})};g.onclick=f;g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}}});
- app.querySelectorAll('.r').forEach(b=>b.onclick=()=>start(flat[b.dataset.x]));
+ const again=()=>{const y=scrollY;save();home();scrollTo(0,y)};
+ app.querySelectorAll('.r').forEach(b=>b.onclick=()=>{const x=flat[b.dataset.x];if(!MK)return start(x);if(left(x)){MK[b.dataset.x]=x.it.filter(q=>!P.d[q.id]);x.it.forEach(q=>P.d[q.id]=1)}else{(MK[b.dataset.x]||x.it).forEach(q=>delete P.d[q.id])}again()});
+ $('#mm').onclick=()=>{MK={};home();$('.pan').scrollIntoView()};if(MK){$('#mx').onclick=()=>{MK=0;again()};$('#ma').onclick=()=>{flat.forEach((x,i)=>{if(x.l===P.l&&left(x)){MK[i]=x.it.filter(q=>!P.d[q.id]);x.it.forEach(q=>P.d[q.id]=1)}});again()}}
+ $('#cp').onclick=()=>{const t=$('#cd');t.value=code();t.select();const ok=()=>$('#cm').textContent='انتسخ. الصقيه في الملاحظات.',no=()=>$('#cm').textContent='الكود محدد، انسخيه بيدك.';try{navigator.clipboard.writeText(t.value).then(ok,no)}catch(e){no()}};
+ $('#ld').onclick=()=>{const n=load($('#cd').value);if(n<0)$('#cm').textContent='الكود مو كامل. الصقيه كله من أوله UX1-';else if(!n)$('#cm').textContent='هذا التقدم موجود عندك أصلًا.';else{home();$('.sum b').scrollIntoView({block:'center'})}};
  $('#rs').onclick=e=>{if(e.target.dataset.y){P={d:{},w:{},l:0,e:{}};save();home()}else{e.target.dataset.y=1;e.target.textContent='متأكدة؟ اضغطي مرة ثانية ويتمسح كل شي'}}}
 
-function start(x){const re=!x.rev&&!left(x);S={x,q:(x.rev||re?x.it:x.it.filter(q=>!P.d[q.id])).map(q=>({q,v:0})),re,n:0,bad:0,bank:x.rev?null:shuf(x.it.filter(q=>q.r&&Array.isArray(q.o)))};S.n=S.q.length;S.left=S.n;if(!x.rev){P.l=x.l;save()}if(x.k==='m'&&!P.e[ek(x)])lesson(x);else next()}
+function start(x){MK=0;const re=!x.rev&&!left(x);S={x,q:(x.rev||re?x.it:x.it.filter(q=>!P.d[q.id])).map(q=>({q,v:0})),re,n:0,bad:0,bank:x.rev?null:shuf(x.it.filter(q=>q.r&&Array.isArray(q.o)))};S.n=S.q.length;S.left=S.n;if(!x.rev){P.l=x.l;save()}if(x.k==='m'&&!P.e[ek(x)])lesson(x);else next()}
 const ek=x=>'en'+x.l+'-'+x.r;
 // شرح مواضيع الجولة قبل أسئلة الاختياري
 function lesson(x){const L=C[x.l],K=[...new Set(x.it.map(q=>q.k))];
  app.innerHTML=`<div class="ses"><div class="hd"><button class="x" aria-label="القائمة الرئيسية">✕</button><button class="gh pk">المراحل</button></div><section class="q les"><div class="tg">${name(x)}</div><h2>افهمي أول، بعدين جاوبي</h2>${K.map(k=>`<h3>${esc(L.tp[k][1])}</h3><p class="en tn">${esc(L.tp[k][0])}</p>${exl(L.tp[k])}`).join('')}</section><div class="stk"><button class="go" id="sq">فهمت، يلا الأسئلة</button></div></div>`;
  scrollTo(0,0);$('.x').onclick=home;$('#sq').onclick=()=>{P.e[ek(x)]=1;save();next()}}
 const kind=q=>q.id.replace(/\d/g,''),lec=q=>C[parseInt(q.id)-1];
-const hd=()=>`<div class="hd"><button class="x" aria-label="القائمة الرئيسية">✕</button><button class="gh pk">المراحل</button><div class="bar"><i style="width:${(1-S.left/S.n)*100}%"></i></div><b>${S.n-S.left}/${S.n}</b></div>`;
+const hd=()=>`<div class="hd"><button class="x" aria-label="القائمة الرئيسية">✕</button><button class="gh pk">المراحل</button><button class="gh tpk">مواضيع الجولة</button><div class="bar"><i style="width:${(1-S.left/S.n)*100}%"></i></div><b>${S.n-S.left}/${S.n}</b></div>`;
 function next(){const c=S.q.shift();if(!c)return finish();const q=c.q,k=kind(q),L=lec(q);S.c=c;
  const req=k==='t'?'تقرين الجملة كلها وتحكمين: True إذا صحيحة، وFalse إذا فيها جزء غلط.':q.r;
  let body;
@@ -141,7 +153,11 @@ function picker(){const D=document.createElement('dialog');let l=S&&S.x&&!S.x.re
   D.querySelector('.x').onclick=shut;D.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>{l=+b.dataset.l;draw()});
   D.querySelectorAll('.r').forEach(b=>b.onclick=()=>{const x=flat[b.dataset.x];shut();if(b.classList.contains('cur'))return;if(S&&S.c&&!S.done&&!S.x.rev&&!S.re&&left(S.x))back=S.x;start(x)})};
  draw();D.onclick=e=>{if(e.target===D)shut()};D.oncancel=()=>setTimeout(()=>D.remove());D.showModal()}
-app.addEventListener('click',e=>{if(e.target.closest('.pk'))picker()});
+// شرح مواضيع الجولة فوق السؤال، بدون ما يضيع مكانها
+function topics(){if(!S||!S.x||!S.x.it)return;const D=document.createElement('dialog'),T=[...new Set(S.x.it.map(q=>lec(q).tp[q.k]))];
+ D.innerHTML=`<div class="dh"><h2>مواضيع الجولة</h2><button class="x" aria-label="إغلاق">✕</button></div><div class="les">${T.map(t=>`<h3>${esc(t[1])}</h3><p class="en tn">${esc(t[0])}</p>${exl(t)}`).join('')}</div><div class="stk" style="background:var(--card)"><button class="go">ارجعي للسؤال</button></div>`;
+ const shut=()=>{D.close();D.remove()};document.body.append(D);D.querySelector('.x').onclick=shut;D.querySelector('.go').onclick=shut;D.onclick=e=>{if(e.target===D)shut()};D.oncancel=()=>setTimeout(()=>D.remove());D.showModal();D.scrollTop=0}
+app.addEventListener('click',e=>{if(e.target.closest('.pk'))picker();if(e.target.closest('.tpk'))topics()});
 addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||$('dialog')||!S)return;const b=app.querySelectorAll('.op button')[e.key-1];if(b&&!b.disabled)b.click()});
 self.__t={get S(){return S},get P(){return P},flat,all,grade,start,home};
 home();
